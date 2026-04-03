@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e6dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    background: #faf9f0;
+    border-radius: 20px;
+    padding: 64px 72px;
+    color: #131314;
+    position: relative;
+    border: 1.5px solid #d4d1c7;
+  }
+
+  .header {
+    margin-bottom: 12px;
+  }
+
+  .header .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d97757;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Source Serif Pro', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #131314;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #5c5c5c;
+    margin-top: 8px;
+    margin-bottom: 48px;
+    line-height: 1.5;
+  }
+
+  /* Chart area */
+  .chart {
+    position: relative;
+    padding-left: 180px;
+    padding-right: 40px;
+  }
+
+  /* Axis labels */
+  .axis-labels {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 180px;
+    padding-right: 40px;
+    margin-bottom: 12px;
+  }
+
+  .axis-labels span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5c5c5c;
+  }
+
+  /* Scale markers */
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 180px;
+    padding-right: 40px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .scale span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #999;
+    width: 40px;
+    text-align: center;
+  }
+
+  /* Rows */
+  .chart-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .chart-row {
+    display: flex;
+    align-items: center;
+    height: 56px;
+  }
+
+  .chart-label {
+    width: 180px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 24px;
+  }
+
+  .chart-label .model-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #131314;
+  }
+
+  .chart-label .model-maker {
+    font-size: 12px;
+    color: #5c5c5c;
+    margin-top: 1px;
+  }
+
+  .bar-area {
+    flex: 1;
+    height: 100%;
+    position: relative;
+  }
+
+  /* Zero line */
+  .bar-area::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -4px;
+    bottom: -4px;
+    width: 1.5px;
+    background: #131314;
+    z-index: 2;
+  }
+
+  .diverging-bar {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+  }
+
+  .diverging-bar .value {
+    font-size: 16px;
+    font-weight: 800;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  /* Positive bars: extend right from center */
+  .bar-positive {
+    left: 50%;
+    background: linear-gradient(90deg, #d97757, #e09478);
+  }
+
+  .bar-positive .value {
+    left: calc(100% + 14px);
+    color: #d97757;
+  }
+
+  /* Negative bars: extend left from center */
+  .bar-negative {
+    right: 50%;
+    background: linear-gradient(270deg, #2d6a4f, #52b788);
+  }
+
+  .bar-negative .value {
+    left: 16px;
+    color: #fff;
+  }
+
+  /* Claude: +11pp */
+  .row-claude .diverging-bar {
+    width: calc(11 / 25 * 50%);
+  }
+
+  /* Gemini: +2pp */
+  .row-gemini .diverging-bar {
+    width: calc(2 / 25 * 50%);
+  }
+
+  /* GPT: -21.5pp */
+  .row-gpt .diverging-bar {
+    width: calc(21.5 / 25 * 50%);
+  }
+
+  /* Center zero label */
+  .zero-label {
+    position: relative;
+    padding-left: 180px;
+    padding-right: 40px;
+    margin-top: 8px;
+    margin-bottom: 48px;
+  }
+
+  .zero-label span {
+    position: absolute;
+    left: calc(180px + 50% - 6px);
+    font-size: 12px;
+    font-weight: 600;
+    color: #131314;
+  }
+
+  /* Scale ticks */
+  .scale-ticks {
+    position: relative;
+    padding-left: 180px;
+    padding-right: 40px;
+    height: 20px;
+    margin-bottom: 4px;
+  }
+
+  .tick {
+    position: absolute;
+    top: 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: #999;
+    transform: translateX(-50%);
+  }
+
+  .tick::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    background: #d4d1c7;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #d4d1c7;
+    padding-top: 24px;
+  }
+
+  .footer .brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #131314;
+  }
+
+  .footer .url {
+    font-size: 14px;
+    color: #5c5c5c;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="label">Benchmark Note #2</div>
+    <h1>Self-Evaluation Bias by Model</h1>
+  </div>
+  <div class="subtitle">How much does each model's self-rating differ from the average rating given by other models?</div>
+
+  <div class="axis-labels">
+    <span>Underestimates own quality</span>
+    <span>Overestimates own quality</span>
+  </div>
+
+  <div class="chart-rows">
+    <div class="chart-row row-gpt">
+      <div class="chart-label">
+        <div class="model-name">GPT-5.1</div>
+        <div class="model-maker">OpenAI</div>
+      </div>
+      <div class="bar-area">
+        <div class="diverging-bar bar-negative">
+          <span class="value">-21.5pp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-row row-claude">
+      <div class="chart-label">
+        <div class="model-name">Claude 4.6 Opus</div>
+        <div class="model-maker">Anthropic</div>
+      </div>
+      <div class="bar-area">
+        <div class="diverging-bar bar-positive">
+          <span class="value">+11.0pp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-row row-gemini">
+      <div class="chart-label">
+        <div class="model-name">Gemini 2.5 Pro</div>
+        <div class="model-maker">Google</div>
+      </div>
+      <div class="bar-area">
+        <div class="diverging-bar bar-positive">
+          <span class="value">+2.0pp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">OurDojo</div>
+    <div class="url">Full report at ourdojo.org</div>
+  </div>
+</div>
+</body>
+</html>

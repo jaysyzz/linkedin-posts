@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e6dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    background: #faf9f0;
+    border-radius: 20px;
+    padding: 80px 72px;
+    color: #131314;
+    position: relative;
+    border: 1.5px solid #d4d1c7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .stat-prefix {
+    font-family: 'Source Serif Pro', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #5c5c5c;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 120px;
+    font-weight: 800;
+    color: #d97757;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-body {
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  .stat-body p {
+    font-family: 'Source Serif Pro', Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #131314;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-body em {
+    font-style: normal;
+    color: #d97757;
+    font-weight: 600;
+  }
+
+  /* Icon row: 10 circles, 1 filled */
+  .icon-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .icon-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #edece3;
+    border: 1.5px solid #d4d1c7;
+  }
+
+  .icon-dot.filled {
+    background: #d97757;
+    border-color: #c4533a;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-top: 1px solid #d4d1c7;
+    padding-top: 24px;
+  }
+
+  .footer .brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #131314;
+  }
+
+  .footer .url {
+    font-size: 14px;
+    color: #5c5c5c;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="stat-row">
+    <span class="stat-number">&lt;10%</span>
+  </div>
+
+  <div class="stat-body">
+    <p>of AI tools in education have undergone <em>independent validation</em></p>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-dot filled"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+    <div class="icon-dot"></div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">OurDojo</div>
+    <div class="url">ourdojo.org</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+Pro:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e6dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    background: #faf9f0;
+    border-radius: 20px;
+    padding: 64px 72px;
+    color: #131314;
+    position: relative;
+    border: 1.5px solid #d4d1c7;
+  }
+
+  .header {
+    margin-bottom: 52px;
+  }
+
+  .header .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d97757;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Source Serif Pro', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #131314;
+    letter-spacing: -0.02em;
+  }
+
+  .bars-wrapper {
+    position: relative;
+    padding-right: 100px;
+    margin-bottom: 48px;
+  }
+
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .bar-label {
+    width: 160px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .bar-label .model-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #131314;
+  }
+
+  .bar-label .model-maker {
+    font-size: 13px;
+    color: #5c5c5c;
+    margin-top: 2px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 52px;
+    background: #edece3;
+    border-radius: 10px;
+    position: relative;
+    border: 1px solid #d4d1c7;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 9px 0 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 16px;
+    position: relative;
+  }
+
+  .bar-fill.full {
+    border-radius: 9px;
+  }
+
+  .bar-fill .pct {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .rank {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  /* Gemini - #1: deep green */
+  .bar-row:nth-child(1) .bar-fill {
+    width: 98.7%;
+    background: linear-gradient(90deg, #2d6a4f, #52b788);
+  }
+  .bar-row:nth-child(1) .rank { background: #2d6a4f; }
+
+  /* GPT - #2: muted amber */
+  .bar-row:nth-child(2) .bar-fill {
+    width: 76.3%;
+    background: linear-gradient(90deg, #b5651d, #dda15e);
+  }
+  .bar-row:nth-child(2) .rank { background: #b5651d; }
+
+  /* Claude - #3: terracotta accent */
+  .bar-row:nth-child(3) .bar-fill {
+    width: 60.7%;
+    background: linear-gradient(90deg, #c4533a, #d97757);
+  }
+  .bar-row:nth-child(3) .rank { background: #c4533a; }
+
+  /* Gap bracket */
+  .gap-bracket-container {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gap-bracket-container svg {
+    position: absolute;
+    left: 0;
+    top: 26px;
+    height: calc(100% - 52px);
+    width: 20px;
+  }
+
+  .gap-text {
+    margin-left: 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gap-text .gap-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #131314;
+    line-height: 1;
+  }
+
+  .gap-text .gap-unit {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5c5c5c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #d4d1c7;
+    padding-top: 24px;
+  }
+
+  .footer .brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #131314;
+  }
+
+  .footer .url {
+    font-size: 14px;
+    color: #5c5c5c;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="label">Benchmark Note #2</div>
+    <h1>3rd Grade Text Generation Accuracy: Frontier Models</h1>
+  </div>
+
+  <div class="bars-wrapper">
+    <div class="bars">
+      <div class="bar-row">
+        <div class="rank">1</div>
+        <div class="bar-label">
+          <div class="model-name">Gemini 2.5 Pro</div>
+          <div class="model-maker">Google</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill full"><span class="pct">98.7%</span></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="rank">2</div>
+        <div class="bar-label">
+          <div class="model-name">GPT-5.1</div>
+          <div class="model-maker">OpenAI</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill"><span class="pct">76.3%</span></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="rank">3</div>
+        <div class="bar-label">
+          <div class="model-name">Claude 4.6 Opus</div>
+          <div class="model-maker">Anthropic</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill"><span class="pct">60.7%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gap bracket -->
+    <div class="gap-bracket-container">
+      <svg viewBox="0 0 20 100" preserveAspectRatio="none">
+        <line x1="4" y1="0" x2="12" y2="0" stroke="#d97757" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <line x1="12" y1="0" x2="12" y2="100" stroke="#d97757" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <line x1="4" y1="100" x2="12" y2="100" stroke="#d97757" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="gap-text">
+        <span class="gap-number">38pp</span>
+        <span class="gap-unit">gap</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">OurDojo</div>
+    <div class="url">Full report at ourdojo.org</div>
+  </div>
+</div>
+</body>
+</html>
